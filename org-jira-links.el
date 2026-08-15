@@ -8,6 +8,19 @@ transformed to URL using this prefix")
   (list "TASK-" "ERROR-")
   "Prefix to find translate-candidate")
 
+;; I think it could be to slow to generate regex every time
+(defun org-jira-links--generate-regex ()
+  "Generate regular expression from variable
+`org-jira-links--translate-candidate-prefix'"
+  (progn
+    (setq result "")
+    (dolist (var org-jira-links--translate-candidate-prefix)
+      (if (eq result "")
+          (setq result var)
+        (setq result (concat result (format "\\|%s" var)))))
+    (format "\\(^\\|[^[/]\\)\\(%s\\)[0-9]\\{1,10\\}[[:punct:] ]"
+            result)))
+
 (defun org-jira-links--locate-translate-candidate (line)
   "In line locate smth like BT-<number> and return string start and
 end symbol indexs. If nothing is found -> return nil. If found return
