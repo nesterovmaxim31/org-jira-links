@@ -1,4 +1,47 @@
+;;; org-jira-links.el --- Minor mode, for translation Jira tasks to
+;;                        org-links
 
+;; Copyright (C) 2026 Nesterov Maksim <maxgoonfuture@gmail.com>
+;;
+;; Author: Nesterov Maksim <maxgoonfuture@gmail.com>
+;; Package-Version: 
+;; Package-Revision:
+;; Keywords : 
+;; Homepage: 
+
+;;; Commentary:
+
+;; Minor mode for org-mode to automaticaly translate jira links
+;; to org-mode style links
+
+;; Installation:
+
+
+;;; License:
+
+;; This program is free software; you can redistribute it and/or
+;; modify it under the terms of the GNU General Public License
+;; as published by the Free Software Foundation; either version 2
+;; of the License, or (at your option) any later version.
+
+;; This program is distributed in the hope that it will be useful,
+;; but WITHOUT ANY WARRANTY; without even the implied warranty of
+;; MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+;; GNU General Public License for more details.
+
+;; You should have received a copy of the GNU General Public License
+;; along with this program; if not, write to the Free Software
+;; Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
+;; 02110-1301, USA.
+
+;;; Commentary:
+
+;; Usage :
+
+;; To enable mode use:
+;; M-x org-jira-links-minor-mode
+
+;;; Code:
 
 (defcustom org-jira-links--jira-url "https://jira.com/browse/"
   "Jira links, so every found translate-candidate would be
@@ -22,10 +65,11 @@ transformed to URL using this prefix")
             result)))
 
 (defun org-jira-links--locate-translate-candidate (line)
-  "In line locate smth like BT-<number> and return string start and
+  "In line locate smth like -<number> and return string start and
 end symbol indexs. If nothing is found -> return nil. If found return
  list ('BT-<number>' , index of first symbol, index of last symbol)"
   (progn
+    (setq regex (org-jira-links--generate-regex))
     (if (not (eq (string-match
              "\\(^\\|[^[/]\\)BT-[0-9]\\{1,10\\}[[:punct:] ]" 
              line 0 nil)
@@ -40,7 +84,7 @@ end symbol indexs. If nothing is found -> return nil. If found return
 
 (defun org-jira-links-self-insert-handler (&optional arg)
   "Hook, that called after each self-insert symbol.
-Check entire line for BT-<number> not between '[' ']' and not
+Check entire line for TASK-<number> not between '[' ']' and not
  between '/' and ']'"
   (interactive)
   (save-excursion
@@ -72,10 +116,15 @@ Check entire line for BT-<number> not between '[' ']' and not
     )
   )
 
+(defun org-jira-links-translate-links-in-region (&optional start end)
+  "Translate all links in marked region"
+  (interactive)
+  )
+
 ;;;###autoload
 (define-minor-mode org-jira-links-minor-mode
-  "Minor mode that automaticaly translate all BT-<number> in
-[[https://jira.com/browse/BT-<number>][BT-<number>]]."
+  "Minor mode that automaticaly translate all TASK-<number> in
+[[https://jira.com/browse/TASK-<number>][TASK-<number>]]."
   :initvalue nil
   :lighter " org-jira-links"
   :keymap (define-keymap
@@ -94,3 +143,9 @@ Check entire line for BT-<number> not between '[' ']' and not
     ;; add hook
     
 
+(provide 'org-jira-links)
+
+;; Do smth like that:
+;; (push 'localdir' load-path)
+;; add provide
+;; 
