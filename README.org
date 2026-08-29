@@ -1,0 +1,3 @@
+* About package
+Emacs minor mode, that automatically translate jira-style links in
+org-mode style links. Also contain function to translate all links in region.

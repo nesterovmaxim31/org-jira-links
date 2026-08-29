@@ -126,7 +126,7 @@ Check entire line for TASK-<number> not between '[' ']' and not
    ;; translate links only from line beggining to current point position
    ;; so when I'm editing in the middle of line, it won't translate link
    ;; until I finished and moved cursor
-    (line-beginning-position) (- (line-beginning-position) (point))))
+    (line-beginning-position) (point)))
 
 (defun org-jira-links-translate-marked-region (&optional arg)
   "Translate all links in marked region"
