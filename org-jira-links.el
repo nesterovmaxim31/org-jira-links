@@ -1,3 +1,4 @@
+;;; ...  -*- lexical-binding: t -*-
 ;;; org-jira-links.el --- Minor mode, for translation Jira tasks to
 ;;                        org-links
 
@@ -68,7 +69,7 @@ transformed to URL using this prefix"
                            (format "\\|%s[0-9]\\{1,10\\}" var)))))
   ;; we add ?: so the first (group) won't set group number for
   ;; (match-beginning) 
-  (format "\\(?:^\\|[^[/]\\)\\(%s\\)[[:punct:] ]"
+  (format "\\(?:^\\|[^[:alnum:][/]\\)\\(%s\\)[[:punct:] ]"
           result))
 
 (defun org-jira-links--locate-translate-candidate (text)
